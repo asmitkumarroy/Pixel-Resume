@@ -1,0 +1,81 @@
+@import '@fontsource-variable/rubik';
+
+:root {
+  color-scheme: light;
+  --ground: #58bdf2; /* updated by stage.js as you scroll */
+  --ink: #14171f;
+  --gutter: max(5vw, 20px);
+  --bar: 64px;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: var(--bar); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 'Rubik Variable', system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2 { margin: 0; font-weight: 800; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.4vw, 64px); }
+h2 { font-size: clamp(32px, 3.9vw, 56px); }
+p { margin: 0; max-width: 60ch; }
+.skip { position: fixed; z-index: 3; top: 8px; left: 8px; padding: 10px 14px; background: var(--ink); color: #fff; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+#stage { position: fixed; inset: 0; height: 100lvh; }
+#stage canvas { display: block; }
+#stage span { position: absolute; top: 0; left: 0; font-weight: 600; font-size: clamp(13px, 1.2vw, 17px); white-space: nowrap; opacity: 0; }
+#smooth-wrapper { position: relative; z-index: 1; }
+
+header { position: fixed; z-index: 2; inset: 0 0 auto; height: var(--bar); padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--ground); font-weight: 600; }
+header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+nav { display: flex; gap: clamp(14px, 2.5vw, 36px); }
+
+section { padding-inline: var(--gutter); }
+.hero { min-height: 100svh; display: grid; align-items: end; padding-block: var(--bar) clamp(28px, 6vh, 64px); }
+.hero .copy { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 6vw, 96px); align-items: end; }
+
+.chapter { min-height: 135vh; display: grid; align-items: center; grid-template-columns: 1fr 1fr; }
+.chapter[data-side=left] .copy { grid-column: 2; }
+.chapter .copy { display: grid; gap: 20px; max-width: 580px; padding-block: calc(var(--bar) + 16px) 40px; }
+.where { font-weight: 600; }
+.note { font-size: 15px; font-weight: 600; }
+
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding-block: 12px; border-top: 2px solid var(--ink); }
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero .actions { margin-top: 24px; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 5px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.button.plain, .button:hover { background: #fff; color: var(--ink); }
+.button.plain:hover { background: var(--ink); color: #fff; }
+.button:disabled { opacity: .6; cursor: wait; }
+
+.about { min-height: 100vh; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 7vw, 112px); align-items: center; padding-block: 18vh 14vh; }
+figure { position: relative; margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
+figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 5px; image-rendering: pixelated; }
+.intro { display: grid; gap: 24px; }
+.intro p { font-size: clamp(18px, 1.5vw, 22px); }
+.skills { grid-column: 1 / -1; display: grid; gap: 28px; padding-top: 6vh; }
+.skills div { grid-template-columns: 5fr 7fr; gap: clamp(16px, 7vw, 112px); padding-block: 16px; align-items: baseline; }
+.skills dt { font-size: clamp(20px, 2.2vw, 30px); line-height: 1.15; }
+
+form { display: grid; gap: 8px; }
+label { font-weight: 600; }
+input, textarea { width: 100%; padding: 12px 14px; margin-bottom: 8px; border: 2px solid var(--ink); border-radius: 5px; background: #fff; color: var(--ink); font: inherit; resize: vertical; }
+form .button { justify-self: start; }
+[role=status] { min-height: 1.55em; font-weight: 600; }
+#contact ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+#contact li a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Narrow screens: blocks keep the top half and the text slides over them. 820px is also used in stage.js. */
+@media (max-width: 820px) {
+  body { font-size: 16px; }
+  .hero .copy { grid-template-columns: 1fr; gap: 16px; }
+  .chapter, .chapter[data-side] { display: block; min-height: 0; padding: 56svh 0 0; }
+  .chapter .copy { max-width: none; min-height: 60svh; align-content: start; padding: 24px var(--gutter) 48px; background: var(--ground); }
+  .chapter dl div { grid-template-columns: 6.8em 1fr; }
+  .about { grid-template-columns: 1fr; background: var(--ground); padding-block: 96px 64px; }
+  .skills div { grid-template-columns: 1fr; gap: 4px; }
+}
